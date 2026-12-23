@@ -10,10 +10,10 @@ def checkboard(self, alpha, beta):
     if alpha > 18 or beta > 18:
         return 'wall'
 
-    if Board.board[(beta + 1) * 2 + 1][(alpha + 1) * 4 + 3] == '/':
+    if Board.board[(beta + 1) * 2 + 1][(alpha + 1) * 4 + 3] == "\033[93m"+'|'+"\033[0m":
         return 'brick'
 
-    if Board.board[(beta + 1) * 2 + 1][(alpha + 1) * 4 + 3] == 'E':
+    if Board.board[(beta + 1) * 2 + 1][(alpha + 1) * 4 + 3] == "\033[31m"+'E'+"\033[0m":
         return 'enemy'
 
     if Board.board[(beta + 1) * 2 + 1][(alpha + 1) * 4 + 3] == 'X':
@@ -22,7 +22,7 @@ def checkboard(self, alpha, beta):
     if Board.board[(beta + 1) * 2 + 1][(alpha + 1) * 4 + 3] == ' ':
         return 'empty'
 
-    if Board.board[(beta + 1) * 2 + 1][(alpha + 1) * 4 + 3] == 'B':
+    if Board.board[(beta + 1) * 2 + 1][(alpha + 1) * 4 + 3] == "\033[94m"+'B'+"\033[0m":
         return 'bomberman'
 
     if Board.board[(beta + 1) * 2 + 1][(alpha + 1) * 4 + 3] == ']':

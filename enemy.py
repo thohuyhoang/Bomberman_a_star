@@ -7,6 +7,7 @@
 
 from random import randint
 from bricks import Bricks
+
 from check import checkboard
 from manage import Manage
 from board import Board
@@ -28,7 +29,7 @@ class Enemy(Bricks):
     def generateenemies(self):
         '''generates enemies'''
         i = 0
-        while i < Enemy.Enemies:
+        while i < Enemy.Enemies - 1:  # Generate 3 enemies normally
             tempa = randint(4, 18)
             tempb = randint(4, 18)
             if tempa % 2 == 1 and tempb % 2 == 1:
@@ -44,17 +45,59 @@ class Enemy(Bricks):
             self.bEnemy.append(tempb)
             i = i + 1
 
+        # Now generate the last enemy in a stuck position
+        stuck_found = False
+        for tempa in range(1, 19):
+            for tempb in range(1, 19):
+                if tempa % 2 == 1 and tempb % 2 == 1:
+                    continue
+                if tempa in Bricks.aBricks and tempb in Bricks.bBricks:
+                    continue
+                if tempa in self.aEnemy and tempb in self.bEnemy:
+                    continue
+                
+                # Check if this position is stuck (no adjacent empty cells)
+                adjacent_empty = 0
+                directions = [(0,1), (1,0), (0,-1), (-1,0)]
+                for dx, dy in directions:
+                    adj_x, adj_y = tempa + dx, tempb + dy
+                    if checkboard(self, adj_x, adj_y) == 'empty':
+                        adjacent_empty += 1
+                
+                if adjacent_empty == 0:
+                    self.aEnemy.append(tempa)
+                    self.bEnemy.append(tempb)
+                    stuck_found = True
+                    break
+            if stuck_found:
+                break
+        
+        # If no stuck position found, just place randomly
+        if not stuck_found:
+            while i < Enemy.Enemies:
+                tempa = randint(4, 18)
+                tempb = randint(4, 18)
+                if tempa % 2 == 1 and tempb % 2 == 1:
+                    continue
+                elif tempa in Bricks.aBricks and tempb in Bricks.bBricks:
+                    continue
+                elif tempa in self.aEnemy and tempb in self.bEnemy:
+                    continue
+                self.aEnemy.append(tempa)
+                self.bEnemy.append(tempb)
+                i = i + 1
+
         for i in range(0, Enemy.Enemies):
             tempa = self.aEnemy[i]
             tempb = self.bEnemy[i]
 
             for j in range(0, Enemy.Enemies):
                 Board.board[(tempb + 1) * 2][(tempa + 1) * 4 + j
-                                             ] = 'E'
+                                             ] = "\033[31m"+'E'+"\033[0m"
 
             for j in range(0, Enemy.Enemies):
                 Board.board[(tempb + 1) * 2 +
-                            1][(tempa + 1) * 4 + j] = 'E'
+                            1][(tempa + 1) * 4 + j] = "\033[31m"+'E'+"\033[0m"
 
     # Function for the movement of enemies.
     def moveenemies(self):
@@ -97,9 +140,9 @@ class Enemy(Bricks):
 
                 for j in range(0, 4):
                     Board.board[(tempb + 1) *
-                                2][(tempa + 1) * 4 + j] = 'E'
+                                2][(tempa + 1) * 4 + j] = "\033[31m"+'E'+"\033[0m"
                     Board.board[(tempb + 1) * 2 +
-                                1][(tempa + 1) * 4 + j] = 'E'
+                                1][(tempa + 1) * 4 + j] = "\033[31m"+'E'+"\033[0m"
 
             elif index[k] == 1:
                 for j in range(0, 4):
@@ -116,9 +159,9 @@ class Enemy(Bricks):
 
                 for j in range(0, 4):
                     Board.board[(tempb + 1) *
-                                2][(tempa + 1) * 4 + j] = 'E'
+                                2][(tempa + 1) * 4 + j] = "\033[31m"+'E'+"\033[0m"
                     Board.board[(tempb + 1) * 2 +
-                                1][(tempa + 1) * 4 + j] = 'E'
+                                1][(tempa + 1) * 4 + j] = "\033[31m"+'E'+"\033[0m"
 
             elif index[k] == 2:
                 for j in range(0, 4):
@@ -135,9 +178,9 @@ class Enemy(Bricks):
 
                 for j in range(0, 4):
                     Board.board[(tempb + 1) *
-                                2][(tempa + 1) * 4 + j] = 'E'
+                                2][(tempa + 1) * 4 + j] = "\033[31m"+'E'+"\033[0m"
                     Board.board[(tempb + 1) * 2 +
-                                1][(tempa + 1) * 4 + j] = 'E'
+                                1][(tempa + 1) * 4 + j] = "\033[31m"+'E'+"\033[0m"
 
             elif index[k] == 3:
                 for j in range(0, 4):
@@ -154,9 +197,9 @@ class Enemy(Bricks):
 
                 for j in range(0, 4):
                     Board.board[(tempb + 1) *
-                                2][(tempa + 1) * 4 + j] = 'E'
+                                2][(tempa + 1) * 4 + j] = "\033[31m"+'E'+"\033[0m"
                     Board.board[(tempb + 1) * 2 +
-                                1][(tempa + 1) * 4 + j] = 'E'
+                                1][(tempa + 1) * 4 + j] = "\033[31m"+'E'+"\033[0m"
 
             if flag:
                 flag = 0

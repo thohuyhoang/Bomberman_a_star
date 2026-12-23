@@ -59,9 +59,9 @@ How To Play:
 python3 run.py
 ```
 >- Press enter to start the game.
->- 'w, a, s, d' use these controls for up, left, down, and right.
+>- 'z, q, s, d' use these controls for up, left, down, and right.
 >- use 'b' to plant a bomb.
->- press 'q' to quit.
+>- press 'e' to quit.
 
 ___________________
 

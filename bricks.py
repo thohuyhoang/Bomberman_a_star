@@ -31,8 +31,8 @@ class Bricks(Board):
 
             for j in range(0, 4):
                 Board.board[(tempb + 1) * 2][(tempa + 1)
-                                             * 4 + j] = '/'
+                                             * 4 + j] = "\033[93m"+'|'+"\033[0m"
 
             for j in range(0, 4):
                 Board.board[(tempb + 1) * 2 +
-                            1][(tempa + 1) * 4 + j] = '/'
+                            1][(tempa + 1) * 4 + j] = "\033[93m"+'|'+"\033[0m"
